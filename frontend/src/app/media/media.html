@@ -1,0 +1,12 @@
+<h1 class="mb-3">Media dei voti</h1>
+<p>Scrivi i voti separati da virgole. Per i decimali usa il punto.</p>
+<form (ngSubmit)="calcola()" class="mb-3">
+  <label for="voti" class="form-label">Voti</label>
+  <input id="voti" name="voti" type="text" class="form-control mb-3" [(ngModel)]="testo" aria-describedby="esempio">
+  <p id="esempio" class="form-text">Esempio: 7, 8, 6.5</p>
+  <button class="btn btn-primary" type="submit" [disabled]="caricamento()">{{ caricamento() ? 'Calcolo...' : 'Calcola' }}</button>
+</form>
+@if (errore(); as msg) { <div class="alert alert-danger" role="alert">{{ msg }}</div> }
+@if (risultato(); as r) {
+  <div class="alert alert-success" role="status">Media: <strong>{{ r.media.toLocaleString('it-IT') }}</strong> · Voti: {{ r.quanti }}</div>
+}
