@@ -1,0 +1,14 @@
+{
+  "name": "Flask + Angular",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  "postCreateCommand": "python -m venv backend/.venv && backend/.venv/bin/pip install -r backend/requirements.txt && cd frontend && npm ci",
+  "forwardPorts": [4200, 5000],
+  "portsAttributes": {
+    "4200": { "label": "Angular", "onAutoForward": "notify" },
+    "5000": { "label": "Flask API", "onAutoForward": "notify" }
+  }
+}
